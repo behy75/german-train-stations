@@ -1,29 +1,16 @@
-import { useEffect } from "react";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-import L from "leaflet";
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet'
+import L from 'leaflet'
 import {
   MAP_CENTER,
   DEFAULT_ZOOM,
-  ZOOM_ON_SELECT,
   TILE_LAYER,
   MARKER_ICON,
 } from '../constants'
-import type { IMapFlyToProps, IMapViewProps } from '../models'
+import { MapFlyTo } from './MapFlyTo'
+import type { IMapViewProps } from '../models'
 import 'leaflet/dist/leaflet.css'
 
-L.Marker.prototype.options.icon = L.icon(MARKER_ICON);
-
-function MapFlyTo({ station }: IMapFlyToProps) {
-  const map = useMap();
-
-  useEffect(() => {
-    if (station) {
-      map.flyTo([station.lat, station.lng], ZOOM_ON_SELECT, { duration: 0.5 });
-    }
-  }, [station, map]);
-
-  return null;
-}
+L.Marker.prototype.options.icon = L.icon(MARKER_ICON)
 
 export function MapView({ stations, selectedStation }: IMapViewProps) {
   return (

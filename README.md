@@ -37,13 +37,15 @@ src/
 │   └── leaflet.ts
 ├── models/
 │   ├── dto/           # IStationDto, IStationsResultDto
-│   └── props/         # component props
+│   └── props/
 ├── utils/
-│   └── stations.ts    # getUniqueCities, filterStationsByCity
+│   └── stations.ts
 ├── hooks/
-│   └── stations.hook.ts   # useStations (useQuery)
+│   ├── stations.hook.ts
+│   └── useMapFlyTo.hook.ts
 ├── components/
 │   ├── MapView.tsx
+│   ├── MapFlyTo.tsx
 │   ├── StationsList.tsx
 │   └── CityFilter.tsx
 ├── App.tsx
